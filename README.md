@@ -77,10 +77,19 @@ python agent.py --network testnet --execute   # broadcasts; needs approval + fun
 | Explorer | https://testnet-explorer.hskchain.net | https://explorer.hskchain.net |
 | Faucet | https://hsk.xyz/faucet | — |
 
-HSKSwap (Uniswap V3 fork) mainnet addresses are in `agent/config.py`.
-**Testnet HSKSwap addresses are NOT yet verified** — fill them only after
-checking the testnet explorer. Testnet USDT/USDC may not exist canonically
-(other teams use their own MockUSDC on testnet).
+HSKSwap (Uniswap V3 fork) addresses for both networks are in `agent/config.py`.
+Testnet addresses were verified 1 Dec 2026: the factory's `getPool` was read
+live on-chain and returned the expected pool, and the test tokens are
+source-verified on the testnet explorer (public `faucet()`, 1×/hour).
+
+## Deployed — HSK Testnet (chain 133)
+
+PolicyVault: [`0xf56941578014ae225B02844a4214FBc3F704893A`](https://testnet-explorer.hskchain.net/address/0xf56941578014ae225B02844a4214FBc3F704893A) (deployed 1 Dec 2026 via Remix, owner = agent = `0xa94d67bd382e0bb6d3c2fc1584070eead441c729`)
+
+- Deploy: [0x64373162…473b13ba](https://testnet-explorer.hskchain.net/tx/0x64373162112a998ab2aaa883d45534f9b2c525882cfc2e3a252ac8ec473b13ba)
+- `setPoolAllowed` tWHSK/tUSDT pool: [0x13de7eaa…ceea1d](https://testnet-explorer.hskchain.net/tx/0x13de7eaa58329045ff58b432307975f1f6bfba3ffa66b00a081906d0a7ceea1d)
+- `setPoolAllowed` tWBTC/tUSDT pool: [0xca388268…c2205](https://testnet-explorer.hskchain.net/tx/0xca388268252925a3e833c1cf22985c756bcc39df5030e00286ac51db51ec2205)
+- `setPolicy` (50/30/20, drift 5%, cap 100 tUSDT/trade, daily 500, slippage 1%): [0x7fe2e1aa…4e577](https://testnet-explorer.hskchain.net/tx/0x7fe2e1aa94d9980aa0cf45b44cd556b5334b1b710b410a93cc0cd00e3fd4e577)
 
 ## Safety rules (standing)
 
@@ -93,6 +102,9 @@ checking the testnet explorer. Testnet USDT/USDC may not exist canonically
 
 ## Status
 
-Kontrak **compile bersih + 6/6 test Foundry lolos** (22 Nov ~02:30 WIB, forge 1.10.0, solc 0.8.20). Next: verify testnet HSKSwap addresses, faucet tHSK, deploy vault to testnet (needs Eaglee's approval — it is a transaction), end-to-end rebalance, demo video 3–5 min.
+Contracts compile clean, **6/6 Foundry tests pass** (solc 0.8.20). PolicyVault is
+**deployed and configured on HSK testnet** (see above). Next: fund the vault
+with test tokens, run an end-to-end rebalance + an over-cap rejection demo,
+record the 3–5 min demo video.
 
 Submission deadline: **Thu 3 Dec 2026, 11:00 WIB**. Demo Day 5 Dec.

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Aegis — Dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+  .bar { height: 18px; background: #eee; border-radius: 9px; overflow: hidden; margin: 4px 0 12px; }
+  .bar > div { height: 100%; background: #2f7df6; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; }
+  .muted { color: #666; }
+</style>
+</head>
+<body>
+<h1>AEGIS — Rebalancing Agent</h1>
+<p class="muted">HSK Chain Horizon Hackathon Seoul · Track 1: AI Agent Trading · reads <code>agent/status.json</code></p>
+<h2>Alokasi vs Target</h2>
+<div id="alloc"><p class="muted">Menunggu status.json — jalankan <code>python agent.py</code> dulu.</p></div>
+<h2>Rencana</h2>
+<pre id="plan">—</pre>
+<h2>Policy</h2>
+<pre id="policy">—</pre>
+<script>
+fetch('../agent/status.json')
+  .then(r => r.json())
+  .then(s => {
+    const alloc = document.getElementById('alloc');
+    alloc.innerHTML = '';
+    for (const [sym, a] of Object.entries(s.allocations || {})) {
+      const pct = a.actual_bps != null ? (a.actual_bps / 100).toFixed(1) : '—';
+      const row = document.createElement('div');
+      row.innerHTML = `<strong>${sym}</strong> — ${pct}% aktual vs ${(a.target_bps / 100).toFixed(0)}% target` +
+        `<div class="bar"><div style="width:${Math.min(100, a.actual_bps ? a.actual_bps / 100 : 0)}%"></div></div>`;
+      alloc.appendChild(row);
+    }
+    document.getElementById('plan').textContent = JSON.stringify(s.plan, null, 2);
+    document.getElementById('policy').textContent = JSON.stringify(s.policy, null, 2);
+  })
+  .catch(() => { /* status.json belum ada — tampilkan pesan default */ });
+</script>
+</body>
+</html>

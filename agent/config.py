@@ -2,8 +2,9 @@
 
 Mainnet addresses below were taken from prior Horizon participant repos
 (Sentinel PHASE_9, Avow, Farol, Breeja) and must be re-verified on the HSK
-explorer before any mainnet use. Testnet HSKSwap addresses are NOT verified
-yet — they stay None until checked on the testnet explorer.
+explorer before any mainnet use. Testnet HSKSwap addresses were verified
+1 Dec 2026 (factory getPool read live on-chain; test tokens source-verified
+on the testnet explorer). PolicyVault deployed on testnet 1 Dec 2026.
 """
 
 TESTNET = {
@@ -27,6 +28,9 @@ TESTNET = {
         "tWHSK/tUSDT:3000": "0x840fa6e439F52cEa60dABec8BBB820DE80dDb542",
         "tWBTC/tUSDT:3000": "0x9d6A06ae873aD5d34ef13Ac8afE3BA80d1A5eF07",
     },
+    # Aegis PolicyVault, deployed 1 Dec 2026 via Remix (deploy tx
+    # 0x64373162112a998ab2aaa883d45534f9b2c525882cfc2e3a252ac8ec473b13ba).
+    "vault": "0xf56941578014ae225B02844a4214FBc3F704893A",
 }
 
 MAINNET = {

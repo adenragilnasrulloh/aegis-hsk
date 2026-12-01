@@ -1,0 +1,17 @@
+# deps / build
+node_modules/
+contracts/out/
+contracts/lib/
+contracts/cache/
+contracts/broadcast/
+__pycache__/
+*.pyc
+.venv/
+
+# secrets — NEVER commit
+.env
+*.pem
+*.key
+
+# generated
+agent/status.json
